@@ -111,8 +111,11 @@ function install() {
   if (!found) settings.hooks.UserPromptSubmit.push({ hooks: [ours] });
   tidy(settings);
   if (JSON.stringify(settings) !== before) {
+    const existed = fs.existsSync(SETTINGS);
     saveSettings(settings);
-    console.log(`  已更新 ${SETTINGS}（原文件备份为 settings.json.think-en.bak）`);
+    console.log(
+      existed ? `  已更新 ${SETTINGS}（原文件备份为 settings.json.think-en.bak）` : `  已新建 ${SETTINGS}`
+    );
   } else {
     console.log(`  不变   ${SETTINGS}`);
   }
